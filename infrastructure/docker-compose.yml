@@ -1,0 +1,17 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: gymsathi_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gymsathi
+      POSTGRES_USER: gymsathi_user
+      POSTGRES_PASSWORD: gymsathi@20261128
+    ports:
+      - "5432:5432"
+    volumes:
+      - gymsathi_postgres:/var/lib/postgresql/data
+
+volumes:
+  gymsathi_postgres:
